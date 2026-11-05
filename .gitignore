@@ -1,0 +1,6 @@
+node_modules
+output
+dist
+package-lock.json
+.env
+html
