@@ -3,16 +3,13 @@ import { LabeledSchema } from './interfaces.js';
 
 export function validateERSchema(input: LabeledSchema) {
     const errors: string[] = [];
-
     if (!input || typeof input !== "object") {
         errors.push("Lo schema deve essere un oggetto JSON.");
         return errors;
     }
-
     if (!input.schema?.entities || !Array.isArray(input.schema.entities)) {
         errors.push("schema.entities deve essere un array.");
     }
-
     if (!input.schema?.relationships || !Array.isArray(input.schema.relationships)) {
         errors.push("schema.relationships deve essere un array.");
     }
@@ -40,11 +37,7 @@ export function validateERSchema(input: LabeledSchema) {
                 errors.push(`Attributo duplicato ${entity.name}.${attribute.name}`);
             }
             attributes.add(attribute.name);
-
             if (!attribute.type) errors.push(`Tipo mancante per ${entity.name}.${attribute.name}.`);
-            if (!attribute.cardinality) {
-                errors.push(`Cardinalità mancante per ${entity.name}.${attribute.name}.`);
-            }
         }
 
         if (!Array.isArray(entity.identifier) || entity.identifier.length === 0) {
@@ -59,12 +52,10 @@ export function validateERSchema(input: LabeledSchema) {
             errors.push(`Relazione duplicata: ${relationship.name}`);
         }
         relationshipNames.add(relationship.name);
-
         if (!Array.isArray(relationship.sides) || relationship.sides.length !== 2) {
             errors.push(`La relazione ${relationship.name} deve avere esattamente due sides.`);
             continue;
         }
-
         for (const side of relationship.sides) {
             if (!entityNames.has(side.entity)) {
                 errors.push(`La relazione ${relationship.name} cita entità inesistente: ${side.entity}`);
