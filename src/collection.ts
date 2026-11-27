@@ -8,7 +8,7 @@ import {
     Attribute,
     Encapsulation,
     Cardinality
- } from './interfaces.js';
+} from './interfaces.js';
 import { parseJson } from './utils.js';
 
 export default class Collection {
@@ -57,7 +57,7 @@ export default class Collection {
                     document[reference.relationship] = [item];
                 }
             }
-            collection.push({ collection: main_entity.entity, document });
+            collection.push({ collection: main_entity.collection, document });
         }
 
         return collection;
@@ -96,7 +96,7 @@ export default class Collection {
     }
 
     cardinalityIsMany(cardinality: Cardinality) {
-       return (cardinality?.max === "N" || Number(cardinality?.max) > 1);
+        return (cardinality?.max === "N" || Number(cardinality?.max) > 1);
     }
 
     makeSize(attribute: Attribute) {
@@ -112,7 +112,7 @@ export default class Collection {
     }
 
     async generateData(data: any, apiKey: any) {
-        
+
         const client = new OpenAI({ apiKey });
 
         console.log("Generando fake data con Open AI...");
